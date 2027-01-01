@@ -399,7 +399,7 @@ return Object.assign({}, base && base.ramps, WATER);
 },
 });
 });
-}catch(e){self.reportError?reportError(e):setTimeout(()=>{throw e})}
+}catch(e){oops(e)}
 try{
 ME.pack("cloudloom", function () {
 const ME = window.ME, CT = (ME.content = ME.content || {});
@@ -626,7 +626,7 @@ split: [[3, 11, 2, 1, { ct: "clinging" }], [2, 4, 1, 0, { ct: "clinging" }], [1,
 },
 };
 });
-}catch(e){self.reportError?reportError(e):setTimeout(()=>{throw e})}
+}catch(e){oops(e)}
 try{
 ME.pack("cloudloom", function () {
 const G = window.MG, D = G.Defs, EP = G.Enemies.prototype;
@@ -733,7 +733,7 @@ return !s ? Infinity : s.tell > 0 || s.slide > 0 ? 0 : Math.max(0, s.t);
 };
 if (EP.rushOn) go(); else addEventListener("DOMContentLoaded", go);
 });
-}catch(e){self.reportError?reportError(e):setTimeout(()=>{throw e})}
+}catch(e){oops(e)}
 try{
 ME.pack("cloudloom", function () {
 const G = window.MG, ME = window.ME, AK = ME.assetKit, { S, E, C, B, P, TAU, rx, ry, rmul, nz3 } = AK, SIDES = [-1, 1];
@@ -1296,6 +1296,7 @@ const out = list(level);
 if (level !== "cloudloom") return out;
 for (const k of ["mother_swell", "eggsac", "eggsac_pop"]) delete out[k];
 if (out.fairyring) out.fairyring[0] = "cc_cottonring";
+if (G.DEMO && G.Defs.LEVEL_LAST.cloudloom < 20) for (const k in out) if (/^(e_rimehorn_|rimehorn_|rimemound$|rimelantern$)/.test(k)) delete out[k];
 const R = out.e_mother && G.kindRig("mother", "cc_woolgather", G.WOOLGATHER_CLIPS), S = G.BOSS_SETS.mother, ms = R ? R.models() : {}, ks = Object.keys(ms).filter((k) => !S.includes(k));
 if (ks.length) { S.splice(S.indexOf("e_mother"), 1, ...ks); S.push("e_mother"); }
 for (const k in ms) { out[k] = ms[k]; out[k][1] = { ...out[k][1], fine: G.bossFine(k) }; }
@@ -1319,7 +1320,7 @@ weights: { overcast: 0.5, mistmorn: 0, showers: 0.5, rain: 0 },
 pal: { clTurf: "#94903f", clTurfLo: "#ab963f", clTurfUnder: "#5f5a28", clTurfFoot: "#84752f", clIchu: "#d2a63c", clIchuHi: "#e8c552", clIchu2: "#ad8d4a" } },
 ];
 });
-}catch(e){self.reportError?reportError(e):setTimeout(()=>{throw e})}
+}catch(e){oops(e)}
 try{
 function MG_SFX_LOOM(L) {
 const { TAU, rr, n1, svf, grains } = L, { exp, sin, min, tanh, floor, PI } = Math;
@@ -1384,7 +1385,7 @@ hollow: [-13, 0.04, 1500], mat_hollow: [-20, 0.1, 120], hollow_rise: [-9, 0, 100
 const death = { grub: ["death_glasstooth", 1], beetle: ["death_stepshell", 1], moth: ["death_needlewing", 1], golem: ["death_wallwalker", 1] };
 window.MG.SFX_OWN = { bank: MG_SFX_LOOM, mix, death };
 });
-}catch(e){self.reportError?reportError(e):setTimeout(()=>{throw e})}
+}catch(e){oops(e)}
 try{
 ME.pack("cloudloom", function () {
 const G = window.MG, D = G.Defs, T = G.lang && G.lang.tables;
@@ -1629,4 +1630,4 @@ if (document.readyState === "loading") addEventListener("DOMContentLoaded", late
 let asked = 0;
 G.on("spawn", () => { if (!asked++ && G.loadPack) G.loadPack("cloudloom-2").catch((e) => ME.log("WARN", e.message)); });
 });
-}catch(e){self.reportError?reportError(e):setTimeout(()=>{throw e})}
+}catch(e){oops(e)}
